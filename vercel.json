@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/destinations", "destination": "/packages" },
+    { "source": "/packages", "destination": "/static/packages.html" },
+    { "source": "/packages/(.*)", "destination": "/static/package-detail.html" },
+    { "source": "/package-detail.html", "destination": "/static/package-detail.html" },
+    { "source": "/about", "destination": "/static/about.html" },
+    { "source": "/contact", "destination": "/static/contact.html" },
+    { "source": "/terms", "destination": "/static/terms.html" },
+    { "source": "/privacy", "destination": "/static/privacy.html" },
+    { "source": "/refund", "destination": "/static/refund.html" },
+    { "source": "/admin", "destination": "/static/admin.html" },
+    { "source": "/certificates/udyam", "destination": "/static/Certificates/msme-udyam-registration-certificate.pdf" },
+    { "source": "/certificates/telangana-establishment", "destination": "/static/Certificates/telangana-shops-establishment-certificate.pdf" },
+    { "source": "/", "destination": "/static/index.html" }
+  ]
+}

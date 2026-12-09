@@ -1,0 +1,12 @@
+/destinations    /packages    301
+/packages        /packages.html    200
+/packages/*      /package-detail.html    200
+/package-detail.html    /package-detail.html    200
+/about           /about.html    200
+/contact         /contact.html    200
+/terms           /terms.html    200
+/privacy         /privacy.html    200
+/refund          /refund.html    200
+/admin           /admin.html    200
+/certificates/udyam    /Certificates/msme-udyam-registration-certificate.pdf    200
+/certificates/telangana-establishment    /Certificates/telangana-shops-establishment-certificate.pdf    200

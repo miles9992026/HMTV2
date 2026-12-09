@@ -1,0 +1,90 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>HappyMiles Tours — Codebase Audit & Asset Verification Report</title>
+<style>
+body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1e293b; padding: 20px; }
+h1 { color: #0b8a8f; font-size: 22pt; margin-bottom: 4px; border-bottom: 2px solid #0b8a8f; padding-bottom: 8px; }
+h2 { color: #0f172a; font-size: 15pt; margin-top: 24px; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; margin-bottom: 20px; font-size: 9.5pt; }
+th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background-color: #f1f5f9; color: #0f172a; font-weight: bold; }
+tr:nth-child(even) td { background-color: #f8fafc; }
+.badge-included { color: #15803d; font-weight: bold; }
+.badge-partially { color: #b45309; font-weight: bold; }
+.badge-missing { color: #b91c1c; font-weight: bold; }
+.meta-box { background-color: #f0fdfa; border: 1px solid #99f6e4; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<h1>HappyMiles Tours — Comprehensive Codebase Audit &amp; Asset Verification Report</h1>
+<div class="meta-box">
+  <strong>Project:</strong> HappyMiles Tours Web Application<br>
+  <strong>Audit Scope:</strong> Images, Posters, Tour Packages, Pricing Engines, Itineraries, Broken Elements, Sub-routes<br>
+  <strong>Directory:</strong> <code>c:\Users\AKSHARA\OneDrive\Desktop\Bharath</code><br>
+  <strong>Audit Date:</strong> November 2026<br>
+  <strong>Auditor:</strong> Automated Engineering &amp; Quality Assurance
+</div>
+<h2>1. Executive Summary</h2>
+<p>This audit evaluates the codebase of <strong>HappyMiles Tours</strong> to determine whether destination photographs, promotional flyers, pricing structures, day-wise itineraries, batch dates, and URL routing rules are genuinely implemented or missing/hardcoded.</p>
+<ul>
+  <li><strong>Packages:</strong> All 156 Python dependencies in <code>requirements.txt</code> are installed and verified.</li>
+  <li><strong>Images &amp; Posters:</strong> Zero plain scenic landscape photos exist in the codebase; all destination visuals are Canva/flyer posters or cropped parts containing embedded pricing, duration badges, and itineraries. All 5 customer photos (<code>HC1</code>–<code>HC5</code>) are authentic, candid traveler photographs.</li>
+  <li><strong>Packages &amp; Itineraries:</strong> 6 packages are seeded in SQLite with distinct pricing, durations, and day-wise itineraries. However, <strong>batch departure calendar dates are missing</strong>, and city-tiered pricing is not supported in the database schema.</li>
+  <li><strong>Booking Modal:</strong> Initial HTML hardcodes a default fallback price of <strong>₹6,999 / ₹2,100 advance</strong>.</li>
+  <li><strong>Routing &amp; Broken Elements:</strong> Route <code>/destinations</code> is missing (404), sub-routes like <code>/packages</code> fail under static hosting without rewrite rules, stat counters display <code>0+</code> if JS fails, and <code>/admin</code> is publicly linked with default credentials.</li>
+</ul>
+<h2>2. Complete Asset &amp; Image Audit Table</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Image File / URL</th>
+      <th>Type &amp; Dimensions</th>
+      <th>Alt Text</th>
+      <th>Flyer or Photo?</th>
+      <th>Audit Evidence &amp; Embedded Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>PLACES/COORG &amp; CHIKMAGALUR.jpeg</code></td><td>JPEG (1080&times;1350)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>Logo, "Coorg &amp; Chikmagalur", "3 DAYS &middot; 2 NIGHTS", "WITH TRAIN TICKETS ₹6,999", "FROM BENGALURU ₹5,999", phone +91 93819 36910.</td></tr>
+    <tr><td><code>PLACES/ARAKU VALLEY...jpeg</code></td><td>JPEG (1080&times;1350)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>"EVERY THURSDAY Departures", "3 NIGHTS / 4 DAYS", strike-through price "~~₹7,999~~ ₹6,999", inclusions/exclusions, phone 8074016910.</td></tr>
+    <tr><td><code>PLACES/GOKARNA...jpeg</code></td><td>JPEG (1080&times;1350)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>"SPECIAL OFFER ~~₹6,000~~ ₹5,499", "3 DAYS &middot; 2 NIGHTS", "Departing from Hubli ₹4,499", inclusions list, phone +91 93819 36910.</td></tr>
+    <tr><td><code>PLACES/KERELA.jpeg</code></td><td>JPEG (900&times;1280)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>"5 DAYS &amp; 4 NIGHTS", "Alleppey", "Thekkady", "Munnar", inclusions, price "₹14,999 (Save ₹2,000 from ~~₹16,999~~)", phone 8074016910.</td></tr>
+    <tr><td><code>PLACES/OOTY &amp; COONOOR.jpeg</code></td><td>JPEG (1080&times;1350)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>"2 NIGHTS / 3 DAYS", "100% FREE TOY TRAIN RIDE", "FROM BENGALURU ₹6,699", "FROM HYDERABAD ₹7,499", "Pay ₹1,500 advance".</td></tr>
+    <tr><td><code>PLACES/SHIMLA &amp; MANALI.jpeg</code></td><td>JPEG (941&times;1600)</td><td>Raw Asset</td><td><span class="badge-missing">Promotional Flyer</span></td><td>"5 Nights / 6 Days", "Shimla 1N, Manali 3N", inclusions/exclusions, price "ONLY ~~₹13,999~~ ₹10,999", phone 8074016910.</td></tr>
+    <tr><td><code>.../coorg-mountain-ridge.webp</code></td><td>WebP (1080&times;540)</td><td>CSS background</td><td><span class="badge-missing">Cropped Flyer</span></td><td>Top horizontal slice of Coorg flyer. Explicitly displays: "TURNING MILES INTO MEMORIES", "Coorg &amp; Chikmagalur", "3 DAYS &middot; 2 NIGHTS".</td></tr>
+    <tr><td><code>.../araku-tea-gardens.webp</code></td><td>WebP (1080&times;364)</td><td>CSS background</td><td><span class="badge-missing">Cropped Graphic</span></td><td>Graphic crop from Araku poster showing "INCLUSIONS" and "NOT INCLUDED" bullet boxes.</td></tr>
+    <tr><td><code>.../murudeshwar-coastal-cliff.webp</code></td><td>WebP (1080&times;499)</td><td>CSS background</td><td><span class="badge-missing">Cropped Flyer</span></td><td>Top crop of Gokarna poster showing Shiva statue with embedded text: "SPECIAL OFFER ₹5,499", "3 DAYS &middot; 2 NIGHTS".</td></tr>
+    <tr><td><code>.../alleppey-houseboat.webp</code></td><td>WebP (261&times;332)</td><td>CSS / gallery</td><td><span class="badge-missing">Cropped Card</span></td><td>Cropped card from Kerala poster with embedded overlay text: "Alleppey BACKWATERS &amp; HOUSEBOATS".</td></tr>
+    <tr><td><code>Happy Costomers/HC1.jpeg</code> to <code>HC5.jpeg</code></td><td>JPEG (720p - 1080p)</td><td>Descriptive alts</td><td><span class="badge-included">Plain Photograph</span></td><td>Authentic, candid group photographs of travelers in Coorg and Chikmagalur. No promotional text.</td></tr>
+    <tr><td><code>Payment Scanner.jpeg</code></td><td>JPEG (636&times;1386)</td><td>Kotak 811 QR</td><td><span class="badge-included">Payment QR</span></td><td>Official Kotak 811 UPI QR code for Miryala Bharath (7661981338@kotakbank).</td></tr>
+  </tbody>
+</table>
+<h2>3. Master Audit Findings &amp; Action Items</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Item / Feature</th>
+      <th>Status</th>
+      <th>Exact File / Route Evidence</th>
+      <th>What Needs to Be Collected from the Client</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Scenic Landscape Images (No Text)</strong></td><td><span class="badge-missing">Missing</span></td><td><code>PLACES/*.jpeg</code>, <code>static/images/places/**/*.webp</code></td><td>High-resolution clean landscape photos of destinations without promotional text overlays, prices, or contact numbers.</td></tr>
+    <tr><td><strong>Promotional Tour Posters / Flyers</strong></td><td><span class="badge-included">Included</span></td><td><code>PLACES/*.jpeg</code>, <code>static/images/places/**/*-poster.webp</code></td><td>None; client has already provided full-resolution promotional flyers for all 6 tour packages.</td></tr>
+    <tr><td><strong>Customer Experience Photos</strong></td><td><span class="badge-included">Included</span></td><td><code>Happy Costomers/HC1.jpeg</code>–<code>HC5.jpeg</code></td><td>Additional customer group photos if they want to expand beyond the existing 5 Coorg/Chikmagalur trip photos.</td></tr>
+    <tr><td><strong>Payment UPI QR Asset</strong></td><td><span class="badge-included">Included</span></td><td><code>Payment Scanner.jpeg</code>, <code>kotak-upi-qr.webp</code></td><td>Confirmation whether Kotak 811 UPI ID <code>7661981338@kotakbank</code> and account holder Miryala Bharath remain active for customer collections.</td></tr>
+    <tr><td><strong>Tour Package Details &amp; Day-Wise Itineraries</strong></td><td><span class="badge-included">Included</span></td><td><code>app/seed_data.py</code>, <code>data/happymiles.db</code>, <code>static/package-detail.html</code></td><td>Client confirmation on day-by-day itinerary wording and stay categories for each destination.</td></tr>
+    <tr><td><strong>Batch Departure Dates Calendar</strong></td><td><span class="badge-missing">Missing</span></td><td><code>app/models.py</code>, <code>app/seed_data.py</code></td><td>Exact upcoming batch departure dates (e.g. weekend dates or specific monthly batches for each package) so travelers can select real calendar slots instead of generic text.</td></tr>
+    <tr><td><strong>City-Specific Tiered Pricing</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td>Visible on posters, but missing from DB schema in <code>app/models.py</code></td><td>Confirmation of pickup-specific pricing structures and whether a pickup point price modifier should be added to the database schema.</td></tr>
+    <tr><td><strong>Booking Modal Pricing Logic</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td>Initial fallback HTML hardcoded to ₹6,999 / ₹2,100 in <code>static/index.html:713</code>, <code>static/packages.html:157</code>, <code>static/package-detail.html:305</code></td><td>N/A (Internal code fix: set default display to empty loader state until package data resolves).</td></tr>
+    <tr><td><strong>Route <code>/destinations</code></strong></td><td><span class="badge-missing">Missing</span></td><td>Missing in <code>main.py</code> and <code>static/</code>; direct navigation produces 404</td><td>Decision whether <code>/destinations</code> should be created as a separate destination guide page or permanently redirected to <code>/packages</code>.</td></tr>
+    <tr><td><strong>SPA Sub-Route Rewriting (<code>/packages</code>)</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td><code>main.py</code> lines 358–365 handles it via FastAPI, but static hosting lacks fallback rules</td><td>Confirmation of deployment environment (Docker/FastAPI container vs. static host like Vercel/Netlify/S3) to supply appropriate rewrite configurations.</td></tr>
+    <tr><td><strong>Stat Counters Baseline (<code>0+</code>)</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td><code>static/index.html</code> lines 205, 209, 213, 217 (<code>&lt;span class="counter-val" data-target="..."&gt;0&lt;/span&gt;+</code>)</td><td>Client approval to set reasonable default fallback figures (e.g. 1,200+, 85+, 12+, 5.0★) in raw HTML so no-JS or slow loads never display 0+.</td></tr>
+    <tr><td><strong>Dual Booking Funnel &amp; Duplicate Google Forms</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td>Hardcoded external links in <code>static/index.html</code>, <code>static/package-detail.html</code>, <code>static/contact.html</code></td><td>Clarification on booking workflow: Confirm whether the client prefers travelers to use the native on-site UPI checkout, or if they prefer to retire the Google Form links from the primary modal to prevent funnel abandonment.</td></tr>
+    <tr><td><strong>Exposed Admin Portal Route &amp; Credentials</strong></td><td><span class="badge-partially">Partially Included / Hardcoded</span></td><td>Public links in <code>static/index.html:121,595</code>; default credentials in <code>main.py:26–27</code> (<code>admin</code> / <code>happymiles2026</code>)</td><td>Production Admin credentials (<code>ADMIN_USER</code> and secure <code>ADMIN_PASS</code>) to configure in production <code>.env</code>, plus approval to remove the <code>/admin</code> link from the public footer and mobile navigation.</td></tr>
+  </tbody>
+</table>
+</body>
+</html>
